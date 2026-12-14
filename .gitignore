@@ -1,0 +1,18 @@
+.tools/downloads/
+.m2/
+data/
+target/
+*.db
+*.db-shm
+*.db-wal
+
+# Local-only project and agent context
+/AGENTS.m
+/PRD.md
+/DESIGN.md
+/PRODUCT.md
+/.agents/
+/.impeccable/
+/.claude/
+/.tools/
+/DBMS-Lab.pdf

@@ -1,0 +1,12 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Run SQL Lab",
+			"type": "shell",
+			"command": ".\\run.ps1",
+			"isBackground": true,
+			"problemMatcher": []
+		}
+	]
+}

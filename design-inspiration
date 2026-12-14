@@ -1,0 +1,651 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SQL Lab — Precision IDE</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#CEFF90',
+        'on-primary': '#1F3700',
+        'primary-container': '#9EE838',
+        'on-primary-container': '#1F3700',
+        'secondary': '#7BD0FF',
+        'on-secondary': '#00354A',
+        'secondary-container': '#004C69',
+        'on-secondary-container': '#C4E7FF',
+        'tertiary': '#EAB5F2',
+        'on-tertiary': '#482052',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'success': '#4ADE80',
+        'on-success': '#052E16',
+        'warning': '#FBBF24',
+        'on-warning': '#451A03',
+        'background': '#0F131C',
+        'on-background': '#DFE2EF',
+        'surface': '#0F131C',
+        'surface-dim': '#0A0E17',
+        'surface-bright': '#31353F',
+        'surface-container-lowest': '#0A0E17',
+        'surface-container-low': '#181C25',
+        'surface-container': '#1C2029',
+        'surface-container-high': '#262A33',
+        'surface-container-highest': '#31353F',
+        'on-surface': '#DFE2EF',
+        'on-surface-variant': '#A8ABB7',
+        'outline': '#5A5E69',
+        'outline-variant': '#2C303A',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Alatsi"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.01em', fontWeight: '400' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '16px', letterSpacing: '0em', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.06em', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '22px', letterSpacing: '0em', fontWeight: '400' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'panel-switch': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-switch': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-switch': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alatsi&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-surface text-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Unified IDE Top Bar -->
+    <header class="h-12 shrink-0 flex items-center justify-between px-gutter-lg bg-surface-container-low border-b border-outline-variant">
+      <div class="flex items-center gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-7 h-7 rounded-sm bg-primary-container/15 border border-primary-container/40 flex items-center justify-center text-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">database</span>
+          </div>
+          <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">SQL Lab</h1>
+        </div>
+        <span class="px-gutter-sm py-0.5 rounded-xs bg-surface-container border border-outline-variant font-label text-label-sm uppercase text-on-surface-variant" data-design-text-token="label-sm">LOCAL PRACTICE</span>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <!-- COMPONENT: badge-status -->
+        <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs h-8 px-gutter-md rounded-full bg-surface-container border border-outline-variant text-on-surface font-mono text-mono-sm">
+          <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+          <span data-design-text-token="mono-sm">SQLite 3.45 · local</span>
+        </span>
+
+        <!-- COMPONENT: button-with-icon -->
+        <button id="btn-reset-db" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-xs h-8 px-gutter-md rounded-md bg-surface-container border border-outline-variant text-on-surface font-label text-label-md hover:bg-surface-container-high hover:border-outline transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <span class="material-symbols-outlined text-title-md text-on-surface-variant" aria-hidden="true">refresh</span>
+          <span data-design-text-token="label-md">Reset DB</span>
+        </button>
+
+        <button id="btn-shortcuts" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-xs h-8 px-gutter-md rounded-md bg-surface-container border border-outline-variant text-on-surface font-label text-label-md hover:bg-surface-container-high hover:border-outline transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <span class="material-symbols-outlined text-title-md text-on-surface-variant" aria-hidden="true">keyboard</span>
+          <span data-design-text-token="label-md">Shortcuts</span>
+        </button>
+
+        <button id="btn-export" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-xs h-8 px-gutter-md rounded-md bg-surface-container border border-outline-variant text-on-surface font-label text-label-md hover:bg-surface-container-high hover:border-outline transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <span class="material-symbols-outlined text-title-md text-on-surface-variant" aria-hidden="true">download</span>
+          <span data-design-text-token="label-md">Export SQL</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main IDE Workbench -->
+    <div class="flex-1 grid grid-cols-1 lg:grid-cols-[320px_1fr] min-h-0">
+
+      <!-- Left Sidebar: Labs / Database / History -->
+      <aside class="bg-surface-container-low border-r border-outline-variant flex flex-col justify-between p-gutter-md gap-gutter-md">
+        <div class="flex flex-col gap-gutter-lg min-h-0">
+
+          <!-- COMPONENT: tabs-horizontal -->
+          <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="w-full">
+            <div role="tablist" aria-label="Sidebar modes" class="grid grid-cols-3 p-gutter-xs bg-surface-container-lowest border border-outline-variant rounded-md gap-gutter-xs">
+              <button role="tab" id="tab-labs" aria-selected="true" aria-controls="panel-labs" tabindex="0" class="h-7 px-gutter-sm rounded-sm bg-surface-container-high text-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md">Labs</span>
+              </button>
+              <button role="tab" id="tab-database" aria-selected="false" aria-controls="panel-database" tabindex="-1" class="h-7 px-gutter-sm rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md">Database</span>
+              </button>
+              <button role="tab" id="tab-history" aria-selected="false" aria-controls="panel-history" tabindex="-1" class="h-7 px-gutter-sm rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md">History</span>
+              </button>
+            </div>
+
+            <!-- Labs Tab Panel -->
+            <div role="tabpanel" id="panel-labs" aria-labelledby="tab-labs" tabindex="0" class="mt-gutter-lg flex flex-col gap-gutter-lg">
+              <!-- Curriculum Section -->
+              <section class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between px-gutter-xs">
+                  <h2 class="font-label text-label-sm uppercase text-on-surface-variant" data-design-text-token="label-sm">CURRICULUM</h2>
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">2 / 5</span>
+                </div>
+
+                <ul class="flex flex-col gap-gutter-xs" role="list">
+                  <li>
+                    <button type="button" class="w-full flex items-center gap-gutter-md px-gutter-sm py-gutter-sm rounded-md border border-transparent text-left hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+                      <span class="inline-flex items-center justify-center w-6 h-6 rounded-xs bg-surface-container border border-outline-variant font-mono text-mono-sm text-on-surface-variant tabular-nums shrink-0" data-design-text-token="mono-sm">01</span>
+                      <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">SELECT and filter</span>
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" aria-current="step" class="w-full flex items-center gap-gutter-md px-gutter-sm py-gutter-sm rounded-md bg-primary-container/10 border border-primary-container/50 text-left transition-colors duration-state-change ease-state-change">
+                      <span class="inline-flex items-center justify-center w-6 h-6 rounded-xs bg-primary-container/20 border border-primary-container/40 font-mono text-mono-sm text-primary tabular-nums shrink-0" data-design-text-token="mono-sm">02</span>
+                      <span class="font-title text-title-sm text-primary" data-design-text-token="title-sm">Join related tables</span>
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" class="w-full flex items-center gap-gutter-md px-gutter-sm py-gutter-sm rounded-md border border-transparent text-left hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+                      <span class="inline-flex items-center justify-center w-6 h-6 rounded-xs bg-surface-container border border-outline-variant font-mono text-mono-sm text-on-surface-variant tabular-nums shrink-0" data-design-text-token="mono-sm">03</span>
+                      <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Aggregate data</span>
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" class="w-full flex items-center gap-gutter-md px-gutter-sm py-gutter-sm rounded-md border border-transparent text-left hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+                      <span class="inline-flex items-center justify-center w-6 h-6 rounded-xs bg-surface-container border border-outline-variant font-mono text-mono-sm text-on-surface-variant tabular-nums shrink-0" data-design-text-token="mono-sm">04</span>
+                      <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Change records</span>
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" class="w-full flex items-center gap-gutter-md px-gutter-sm py-gutter-sm rounded-md border border-transparent text-left hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+                      <span class="inline-flex items-center justify-center w-6 h-6 rounded-xs bg-surface-container border border-outline-variant font-mono text-mono-sm text-on-surface-variant tabular-nums shrink-0" data-design-text-token="mono-sm">05</span>
+                      <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Subqueries and views</span>
+                    </button>
+                  </li>
+                </ul>
+              </section>
+
+              <div class="border-t border-outline-variant"></div>
+
+              <!-- Exercises Section -->
+              <section class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between px-gutter-xs">
+                  <h2 class="font-label text-label-sm uppercase text-on-surface-variant" data-design-text-token="label-sm">EXERCISES</h2>
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">3 tasks</span>
+                </div>
+
+                <p class="font-body text-body-sm text-on-surface-variant px-gutter-xs text-pretty" data-design-text-token="body-sm">
+                  Combine records across Students, Courses, and Enrollments using INNER JOIN.
+                </p>
+
+                <ul id="exercise-list" class="flex flex-col gap-gutter-sm" role="list">
+                  <li>
+                    <button type="button" data-exercise="1" class="exercise-btn w-full flex items-start gap-gutter-sm p-gutter-md rounded-md bg-surface-container border border-outline-variant text-left hover:border-outline transition-colors duration-state-change ease-state-change">
+                      <span class="inline-flex items-center justify-center w-5 h-5 rounded-xs bg-surface-container-high font-mono text-mono-sm text-on-surface-variant tabular-nums shrink-0 mt-0.5" data-design-text-token="mono-sm">01</span>
+                      <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">List all students and their enrolled course IDs.</span>
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" data-exercise="2" aria-pressed="true" class="exercise-btn w-full flex items-start gap-gutter-sm p-gutter-md rounded-md bg-primary-container/10 border border-primary-container/50 text-left transition-colors duration-state-change ease-state-change">
+                      <span class="inline-flex items-center justify-center w-5 h-5 rounded-xs bg-primary-container/20 font-mono text-mono-sm text-primary tabular-nums shrink-0 mt-0.5" data-design-text-token="mono-sm">02</span>
+                      <span class="font-title text-title-sm text-primary" data-design-text-token="title-sm">Show student names, course titles, and grades sorted by name.</span>
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" data-exercise="3" class="exercise-btn w-full flex items-start gap-gutter-sm p-gutter-md rounded-md bg-surface-container border border-outline-variant text-left hover:border-outline transition-colors duration-state-change ease-state-change">
+                      <span class="inline-flex items-center justify-center w-5 h-5 rounded-xs bg-surface-container-high font-mono text-mono-sm text-on-surface-variant tabular-nums shrink-0 mt-0.5" data-design-text-token="mono-sm">03</span>
+                      <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Find students who have not enrolled in any course.</span>
+                    </button>
+                  </li>
+                </ul>
+              </section>
+            </div>
+
+            <!-- Database Schema Panel -->
+            <div role="tabpanel" id="panel-database" aria-labelledby="tab-database" tabindex="0" hidden class="mt-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between px-gutter-xs">
+                <h2 class="font-label text-label-sm uppercase text-on-surface-variant" data-design-text-token="label-sm">TABLES</h2>
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">3 tables</span>
+              </div>
+
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="p-gutter-md rounded-md bg-surface-container border border-outline-variant">
+                  <div class="flex items-center justify-between mb-gutter-xs">
+                    <span class="inline-flex items-center gap-gutter-xs font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">
+                      <span class="material-symbols-outlined text-body-md" aria-hidden="true">table_chart</span>
+                      Students
+                    </span>
+                    <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">12 rows</span>
+                  </div>
+                  <p class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">student_id PK · name · major · age</p>
+                </div>
+
+                <div class="p-gutter-md rounded-md bg-surface-container border border-outline-variant">
+                  <div class="flex items-center justify-between mb-gutter-xs">
+                    <span class="inline-flex items-center gap-gutter-xs font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">
+                      <span class="material-symbols-outlined text-body-md" aria-hidden="true">table_chart</span>
+                      Courses
+                    </span>
+                    <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">6 rows</span>
+                  </div>
+                  <p class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">course_id PK · course_name · credits</p>
+                </div>
+
+                <div class="p-gutter-md rounded-md bg-surface-container border border-outline-variant">
+                  <div class="flex items-center justify-between mb-gutter-xs">
+                    <span class="inline-flex items-center gap-gutter-xs font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">
+                      <span class="material-symbols-outlined text-body-md" aria-hidden="true">table_chart</span>
+                      Enrollments
+                    </span>
+                    <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">20 rows</span>
+                  </div>
+                  <p class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">enrollment_id PK · student_id FK · course_id FK · grade</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- History Panel -->
+            <div role="tabpanel" id="panel-history" aria-labelledby="tab-history" tabindex="0" hidden class="mt-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between px-gutter-xs">
+                <h2 class="font-label text-label-sm uppercase text-on-surface-variant" data-design-text-token="label-sm">RECENT QUERIES</h2>
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">2 runs</span>
+              </div>
+
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="p-gutter-md rounded-md bg-surface-container border border-outline-variant flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono text-mono-sm text-success" data-design-text-token="mono-sm">20 rows · 44 ms</span>
+                    <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Just now</span>
+                  </div>
+                  <code class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">SELECT s.name, c.course_name, e.grade FROM Enrollments e...</code>
+                </div>
+                <div class="p-gutter-md rounded-md bg-surface-container border border-outline-variant flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono text-mono-sm text-success" data-design-text-token="mono-sm">12 rows · 18 ms</span>
+                    <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">4m ago</span>
+                  </div>
+                  <code class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">SELECT name, age FROM Students ORDER BY age ASC LIMIT 5;</code>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Sidebar Action -->
+        <div class="pt-gutter-sm border-t border-outline-variant">
+          <button id="btn-load-example" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm h-9 px-gutter-md rounded-md bg-surface-container border border-outline-variant text-on-surface font-label text-label-md hover:bg-surface-container-high hover:border-outline transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">bolt</span>
+            <span data-design-text-token="label-md">Load example into editor</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Right Workspace: SQL Editor + Results -->
+      <main class="flex flex-col min-w-0 bg-surface">
+
+        <!-- SQL Editor Section -->
+        <section class="flex flex-col border-b border-outline-variant">
+          <div class="h-12 flex items-center justify-between px-gutter-lg bg-surface-container-low border-b border-outline-variant">
+            <div class="flex items-center gap-gutter-md">
+              <h2 class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">SQL Editor</h2>
+              <span class="px-gutter-sm py-0.5 rounded-xs bg-surface-container border border-outline-variant font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Single statement</span>
+            </div>
+
+            <div class="flex items-center gap-gutter-sm">
+              <!-- COMPONENT: button-tertiary -->
+              <button id="btn-format" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" type="button" class="inline-flex items-center justify-center gap-gutter-xs h-8 px-gutter-sm rounded-md text-on-surface-variant font-label text-label-md hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">format_align_left</span>
+                <span data-design-text-token="label-md">Format</span>
+              </button>
+
+              <button id="btn-clear" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" type="button" class="inline-flex items-center justify-center gap-gutter-xs h-8 px-gutter-sm rounded-md text-on-surface-variant font-label text-label-md hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+                <span data-design-text-token="label-md">Clear</span>
+              </button>
+
+              <!-- COMPONENT: button-primary -->
+              <button id="btn-run-query" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm h-8 px-gutter-md rounded-md bg-primary-container text-on-primary-container font-label text-label-lg hover:bg-primary transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">play_arrow</span>
+                <span data-design-text-token="label-lg">Run query</span>
+                <kbd class="px-gutter-xs py-0.5 rounded-xs bg-on-primary-container/15 font-mono text-mono-sm text-on-primary-container" data-design-text-token="mono-sm">Ctrl+↵</kbd>
+              </button>
+            </div>
+          </div>
+
+          <!-- Code Editor Surface -->
+          <div id="sql-code-area" class="bg-surface-container-lowest py-gutter-lg font-mono text-mono-md overflow-x-auto">
+            <div class="min-w-max">
+              <div class="flex items-center px-gutter-lg leading-6">
+                <span class="w-8 shrink-0 text-right pr-gutter-md font-mono text-mono-sm text-on-surface-variant select-none tabular-nums" data-design-text-token="mono-sm">1</span>
+                <code class="text-on-surface"><span class="text-secondary">SELECT</span> s.name,</code>
+              </div>
+              <div class="flex items-center px-gutter-lg leading-6">
+                <span class="w-8 shrink-0 text-right pr-gutter-md font-mono text-mono-sm text-on-surface-variant select-none tabular-nums" data-design-text-token="mono-sm">2</span>
+                <code class="text-on-surface pl-14">c.course_name,</code>
+              </div>
+              <div class="flex items-center px-gutter-lg leading-6">
+                <span class="w-8 shrink-0 text-right pr-gutter-md font-mono text-mono-sm text-on-surface-variant select-none tabular-nums" data-design-text-token="mono-sm">3</span>
+                <code class="text-on-surface pl-14">e.grade</code>
+              </div>
+              <div class="flex items-center px-gutter-lg leading-6">
+                <span class="w-8 shrink-0 text-right pr-gutter-md font-mono text-mono-sm text-on-surface-variant select-none tabular-nums" data-design-text-token="mono-sm">4</span>
+                <code class="text-on-surface"><span class="text-secondary">FROM</span> Enrollments e</code>
+              </div>
+              <div class="flex items-center px-gutter-lg leading-6">
+                <span class="w-8 shrink-0 text-right pr-gutter-md font-mono text-mono-sm text-on-surface-variant select-none tabular-nums" data-design-text-token="mono-sm">5</span>
+                <code class="text-on-surface"><span class="text-secondary">JOIN</span> Students s <span class="text-secondary">ON</span> s.student_id = e.student_id</code>
+              </div>
+              <div class="flex items-center px-gutter-lg leading-6">
+                <span class="w-8 shrink-0 text-right pr-gutter-md font-mono text-mono-sm text-on-surface-variant select-none tabular-nums" data-design-text-token="mono-sm">6</span>
+                <code class="text-on-surface"><span class="text-secondary">JOIN</span> Courses c <span class="text-secondary">ON</span> c.course_id = e.course_id</code>
+              </div>
+              <div class="flex items-center px-gutter-lg leading-6">
+                <span class="w-8 shrink-0 text-right pr-gutter-md font-mono text-mono-sm text-on-surface-variant select-none tabular-nums" data-design-text-token="mono-sm">7</span>
+                <code class="text-on-surface"><span class="text-secondary">ORDER BY</span> s.name</code>
+              </div>
+              <div class="flex items-center px-gutter-lg leading-6 bg-primary-container/10 border-l-2 border-primary-container">
+                <span class="w-8 shrink-0 text-right pr-gutter-md font-mono text-mono-sm text-primary select-none tabular-nums" data-design-text-token="mono-sm">8</span>
+                <code class="text-on-surface"><span class="text-secondary">LIMIT</span> <span class="text-warning">20</span>;</code>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Results & Messages Section -->
+        <section class="flex-1 flex flex-col min-h-0">
+          <!-- COMPONENT: tabs-with-icon -->
+          <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" class="flex-1 flex flex-col min-h-0">
+            <div class="h-12 flex items-center justify-between px-gutter-lg bg-surface-container-low border-b border-outline-variant">
+              <div role="tablist" aria-label="Output views" class="flex items-center gap-gutter-lg h-full">
+                <button role="tab" id="tab-results" aria-selected="true" aria-controls="panel-results" tabindex="0" class="h-full inline-flex items-center gap-gutter-sm border-b-2 border-primary-container text-on-surface font-label text-label-lg">
+                  <span data-design-text-token="label-lg">Results</span>
+                  <span id="results-count-badge" class="px-gutter-xs py-0.5 rounded-xs bg-primary-container/20 text-primary font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">20</span>
+                </button>
+                <button role="tab" id="tab-messages" aria-selected="false" aria-controls="panel-messages" tabindex="-1" class="h-full inline-flex items-center gap-gutter-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg">
+                  <span data-design-text-token="label-lg">Messages</span>
+                  <span class="px-gutter-xs py-0.5 rounded-xs bg-surface-container-high text-on-surface-variant font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">1</span>
+                </button>
+              </div>
+
+              <div class="flex items-center gap-gutter-sm">
+                <span id="query-telemetry" class="font-mono text-mono-sm text-on-surface-variant tabular-nums px-gutter-sm" data-design-text-token="mono-sm">20 rows · 44 ms</span>
+
+                <div class="relative flex items-center">
+                  <span class="material-symbols-outlined text-title-md text-on-surface-variant absolute left-2.5 pointer-events-none" aria-hidden="true">search</span>
+                  <input id="filter-rows-input" type="search" placeholder="Filter rows..." aria-label="Filter result rows" class="h-8 w-48 pl-8 pr-gutter-sm rounded-md bg-surface-container border border-outline-variant font-body text-body-sm text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-0 focus:outline-none">
+                </div>
+
+                <button id="btn-copy-csv" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-xs h-8 px-gutter-md rounded-md bg-surface-container border border-outline-variant text-on-surface font-label text-label-md hover:bg-surface-container-high hover:border-outline transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                  <span class="material-symbols-outlined text-title-md text-on-surface-variant" aria-hidden="true">content_copy</span>
+                  <span data-design-text-token="label-md">Copy CSV</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Results Table Panel -->
+            <div role="tabpanel" id="panel-results" aria-labelledby="tab-results" tabindex="0" class="flex-1 overflow-auto bg-surface">
+              <!-- COMPONENT: table-interactive -->
+              <div data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="w-full">
+                <table class="w-full text-left border-collapse">
+                  <thead class="sticky top-0 bg-surface-container border-b border-outline-variant">
+                    <tr>
+                      <th scope="col" class="w-12 px-gutter-lg py-gutter-sm font-mono text-mono-sm text-on-surface-variant">
+                        <span data-design-text-token="mono-sm">#</span>
+                      </th>
+                      <th scope="col" aria-sort="ascending" class="px-gutter-lg py-gutter-sm font-mono text-mono-sm text-on-surface">
+                        <span class="inline-flex items-center gap-gutter-xs" data-design-text-token="mono-sm">
+                          name
+                          <span class="material-symbols-outlined text-body-sm text-secondary" aria-hidden="true">arrow_upward</span>
+                        </span>
+                      </th>
+                      <th scope="col" aria-sort="none" class="px-gutter-lg py-gutter-sm font-mono text-mono-sm text-on-surface-variant">
+                        <span class="inline-flex items-center gap-gutter-xs" data-design-text-token="mono-sm">
+                          course_name
+                          <span class="material-symbols-outlined text-body-sm text-outline" aria-hidden="true">unfold_more</span>
+                        </span>
+                      </th>
+                      <th scope="col" aria-sort="none" class="w-28 px-gutter-lg py-gutter-sm font-mono text-mono-sm text-on-surface-variant">
+                        <span class="inline-flex items-center gap-gutter-xs" data-design-text-token="mono-sm">
+                          grade
+                          <span class="material-symbols-outlined text-body-sm text-outline" aria-hidden="true">unfold_more</span>
+                        </span>
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody id="results-tbody" class="divide-y divide-outline-variant">
+                    <tr class="hover:bg-surface-container/60 transition-colors duration-state-change ease-state-change">
+                      <td class="px-gutter-lg py-gutter-sm font-mono text-mono-sm text-on-surface-variant tabular-nums"><span data-design-text-token="mono-sm">1</span></td>
+                      <td class="px-gutter-lg py-gutter-sm font-body text-body-md text-on-surface"><span data-design-text-token="body-md">Ayesha Khan</span></td>
+                      <td class="px-gutter-lg py-gutter-sm font-body text-body-md text-on-surface"><span data-design-text-token="body-md">Machine Learning</span></td>
+                      <td class="px-gutter-lg py-gutter-sm"><span class="inline-flex items-center justify-center min-w-[28px] px-gutter-xs py-0.5 rounded-xs bg-success/15 border border-success/30 text-success font-mono text-mono-sm" data-design-text-token="mono-sm">A</span></td>
+                    </tr>
+                    <tr class="hover:bg-surface-container/60 transition-colors duration-state-change ease-state-change">
+                      <td class="px-gutter-lg py-gutter-sm font-mono text-mono-sm text-on-surface-variant tabular-nums"><span data-design-text-token="mono-sm">2</span></td>
+                      <td class="px-gutter-lg py-gutter-sm font-body text-body-md text-on-surface"><span data-design-text-token="body-md">Ayesha Khan</span></td>
+                      <td class="px-gutter-lg py-gutter-sm font-body text-body-md text-on-surface"><span data-design-text-token="body-md">Database Systems</span></td>
+                      <td class="px-gutter-lg py-gutter-sm"><span class="inline-flex items-center justify-center min-w-[28px] px-gutter-xs py-0.5 rounded-xs bg-success/15 border border-success/30 text-success font-mono text-mono-sm" data-design-text-token="mono-sm">A</span></td>
+                    </tr>
+                    <tr class="hover:bg-surface-container/60 transition-colors duration-state-change ease-state-change">
+                      <td class="px-gutter-lg py-gutter-sm font-mono text-mono-sm text-on-surface-variant tabular-nums"><span data-design-text-token="mono-sm">3</span></td>
+                      <td class="px-gutter-lg py-gutter-sm font-body text-body-md text-on-surface"><span data-design-text-token="body-md">Bilal Ahmed</span></td>
+                      <td class="px-gutter-lg py-gutter-sm font-body text-body-md text-on-surface"><span data-design-text-token="body-md">Database Systems</span></td>
+                      <td class="px-gutter-lg py-gutter-sm"><span class="inline-flex items-center justify-center min-w-[28px] px-gutter-xs py-0.5 rounded-xs bg-secondary-container/40 border border-secondary/30 text-secondary font-mono text-mono-sm" data-design-text-token="mono-sm">B+</span></td>
+                    </tr>
+                    <tr class="hover:bg-surface-container/60 transition-colors duration-state-change ease-state-change">
+                      <td class="px-gutter-lg py-gutter-sm font-mono text-mono-sm text-on-surface-variant tabular-nums"><span data-design-text-token="mono-sm">4</span></td>
+                      <td class="px-gutter-lg py-gutter-sm font-body text-body-md text-on-surface"><span data-design-text-token="body-md">Bilal Ahmed</span></td>
+                      <td class="px-gutter-lg py-gutter-sm font-body text-body-md text-on-surface"><span data-design-text-token="body-md">Algorithms</span></td>
+                      <td class="px-gutter-lg py-gutter-sm"><span class="inline-flex items-center justify-center min-w-[28px] px-gutter-xs py-0.5 rounded-xs bg-success/15 border border-success/30 text-success font-mono text-mono-sm" data-design-text-token="mono-sm">A</span></td>
+                    </tr>
+                    <tr class="hover:bg-surface-container/60 transition-colors duration-state-change ease-state-change">
+                      <td class="px-gutter-lg py-gutter-sm font-mono text-mono-sm text-on-surface-variant tabular-nums"><span data-design-text-token="mono-sm">5</span></td>
+                      <td class="px-gutter-lg py-gutter-sm font-body text-body-md text-on-surface"><span data-design-text-token="body-md">Chloe Bennett</span></td>
+                      <td class="px-gutter-lg py-gutter-sm font-body text-body-md text-on-surface"><span data-design-text-token="body-md">Computer Networks</span></td>
+                      <td class="px-gutter-lg py-gutter-sm"><span class="inline-flex items-center justify-center min-w-[28px] px-gutter-xs py-0.5 rounded-xs bg-success/15 border border-success/30 text-success font-mono text-mono-sm" data-design-text-token="mono-sm">A-</span></td>
+                    </tr>
+                    <tr class="hover:bg-surface-container/60 transition-colors duration-state-change ease-state-change">
+                      <td class="px-gutter-lg py-gutter-sm font-mono text-mono-sm text-on-surface-variant tabular-nums"><span data-design-text-token="mono-sm">6</span></td>
+                      <td class="px-gutter-lg py-gutter-sm font-body text-body-md text-on-surface"><span data-design-text-token="body-md">Ethan Park</span></td>
+                      <td class="px-gutter-lg py-gutter-sm font-body text-body-md text-on-surface"><span data-design-text-token="body-md">Operating Systems</span></td>
+                      <td class="px-gutter-lg py-gutter-sm"><span class="inline-flex items-center justify-center min-w-[28px] px-gutter-xs py-0.5 rounded-xs bg-secondary-container/40 border border-secondary/30 text-secondary font-mono text-mono-sm" data-design-text-token="mono-sm">B</span></td>
+                    </tr>
+                    <tr class="hover:bg-surface-container/60 transition-colors duration-state-change ease-state-change">
+                      <td class="px-gutter-lg py-gutter-sm font-mono text-mono-sm text-on-surface-variant tabular-nums"><span data-design-text-token="mono-sm">7</span></td>
+                      <td class="px-gutter-lg py-gutter-sm font-body text-body-md text-on-surface"><span data-design-text-token="body-md">Ethan Park</span></td>
+                      <td class="px-gutter-lg py-gutter-sm font-body text-body-md text-on-surface"><span data-design-text-token="body-md">Database Systems</span></td>
+                      <td class="px-gutter-lg py-gutter-sm"><span class="inline-flex items-center justify-center min-w-[28px] px-gutter-xs py-0.5 rounded-xs bg-success/15 border border-success/30 text-success font-mono text-mono-sm" data-design-text-token="mono-sm">A-</span></td>
+                    </tr>
+                    <tr class="hover:bg-surface-container/60 transition-colors duration-state-change ease-state-change">
+                      <td class="px-gutter-lg py-gutter-sm font-mono text-mono-sm text-on-surface-variant tabular-nums"><span data-design-text-token="mono-sm">8</span></td>
+                      <td class="px-gutter-lg py-gutter-sm font-body text-body-md text-on-surface"><span data-design-text-token="body-md">Hana Sato</span></td>
+                      <td class="px-gutter-lg py-gutter-sm font-body text-body-md text-on-surface"><span data-design-text-token="body-md">Machine Learning</span></td>
+                      <td class="px-gutter-lg py-gutter-sm"><span class="inline-flex items-center justify-center min-w-[28px] px-gutter-xs py-0.5 rounded-xs bg-success/15 border border-success/30 text-success font-mono text-mono-sm" data-design-text-token="mono-sm">A</span></td>
+                    </tr>
+                    <tr class="hover:bg-surface-container/60 transition-colors duration-state-change ease-state-change">
+                      <td class="px-gutter-lg py-gutter-sm font-mono text-mono-sm text-on-surface-variant tabular-nums"><span data-design-text-token="mono-sm">9</span></td>
+                      <td class="px-gutter-lg py-gutter-sm font-body text-body-md text-on-surface"><span data-design-text-token="body-md">Hana Sato</span></td>
+                      <td class="px-gutter-lg py-gutter-sm font-body text-body-md text-on-surface"><span data-design-text-token="body-md">Algorithms</span></td>
+                      <td class="px-gutter-lg py-gutter-sm"><span class="inline-flex items-center justify-center min-w-[28px] px-gutter-xs py-0.5 rounded-xs bg-success/15 border border-success/30 text-success font-mono text-mono-sm" data-design-text-token="mono-sm">A</span></td>
+                    </tr>
+                    <tr class="hover:bg-surface-container/60 transition-colors duration-state-change ease-state-change">
+                      <td class="px-gutter-lg py-gutter-sm font-mono text-mono-sm text-on-surface-variant tabular-nums"><span data-design-text-token="mono-sm">10</span></td>
+                      <td class="px-gutter-lg py-gutter-sm font-body text-body-md text-on-surface"><span data-design-text-token="body-md">Lucas Meyer</span></td>
+                      <td class="px-gutter-lg py-gutter-sm font-body text-body-md text-on-surface"><span data-design-text-token="body-md">Operating Systems</span></td>
+                      <td class="px-gutter-lg py-gutter-sm"><span class="inline-flex items-center justify-center min-w-[28px] px-gutter-xs py-0.5 rounded-xs bg-secondary-container/40 border border-secondary/30 text-secondary font-mono text-mono-sm" data-design-text-token="mono-sm">B+</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Messages Panel -->
+            <div role="tabpanel" id="panel-messages" aria-labelledby="tab-messages" tabindex="0" hidden class="flex-1 p-gutter-lg bg-surface">
+              <div class="flex items-start gap-gutter-sm p-gutter-md rounded-md bg-surface-container-low border border-outline-variant">
+                <span class="material-symbols-outlined text-title-md text-success mt-0.5" aria-hidden="true">check_circle</span>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Query executed successfully</span>
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Returned 20 rows in 44 ms · SQLite 3.45 In-Memory Practice DB</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Bottom Telemetry Status Bar -->
+    <footer class="h-7 shrink-0 flex items-center justify-between px-gutter-lg bg-surface-container-lowest border-t border-outline-variant">
+      <div class="flex items-center gap-gutter-sm">
+        <!-- COMPONENT: badge-dot -->
+        <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Query complete" class="inline-block w-2 h-2 rounded-full bg-success"></span>
+        <span id="status-message" class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Query complete</span>
+      </div>
+
+      <div class="flex items-center gap-gutter-md font-mono text-mono-sm text-on-surface-variant tabular-nums">
+        <span data-design-text-token="mono-sm">SQLite 3.45 · In-Memory Practice DB</span>
+        <span aria-hidden="true">·</span>
+        <span data-design-text-token="mono-sm">Ln 8, Col 10</span>
+        <span aria-hidden="true">·</span>
+        <span data-design-text-token="mono-sm">UTF-8</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      // Sidebar tabs (Labs / Database / History)
+      const sidebarTabs = [
+        { tab: document.getElementById('tab-labs'), panel: document.getElementById('panel-labs') },
+        { tab: document.getElementById('tab-database'), panel: document.getElementById('panel-database') },
+        { tab: document.getElementById('tab-history'), panel: document.getElementById('panel-history') }
+      ];
+      sidebarTabs.forEach(({ tab, panel }) => {
+        tab.addEventListener('click', () => {
+          sidebarTabs.forEach((item) => {
+            const active = item.tab === tab;
+            item.tab.setAttribute('aria-selected', String(active));
+            item.tab.tabIndex = active ? 0 : -1;
+            item.tab.classList.toggle('bg-surface-container-high', active);
+            item.tab.classList.toggle('text-on-surface', active);
+            item.tab.classList.toggle('text-on-surface-variant', !active);
+            item.panel.hidden = !active;
+          });
+        });
+      });
+
+      // Output tabs (Results / Messages)
+      const outputTabs = [
+        { tab: document.getElementById('tab-results'), panel: document.getElementById('panel-results') },
+        { tab: document.getElementById('tab-messages'), panel: document.getElementById('panel-messages') }
+      ];
+      outputTabs.forEach(({ tab, panel }) => {
+        tab.addEventListener('click', () => {
+          outputTabs.forEach((item) => {
+            const active = item.tab === tab;
+            item.tab.setAttribute('aria-selected', String(active));
+            item.tab.tabIndex = active ? 0 : -1;
+            item.tab.classList.toggle('border-primary-container', active);
+            item.tab.classList.toggle('text-on-surface', active);
+            item.tab.classList.toggle('border-transparent', !active);
+            item.tab.classList.toggle('text-on-surface-variant', !active);
+            item.panel.hidden = !active;
+          });
+        });
+      });
+
+      // Filter rows live
+      const filterInput = document.getElementById('filter-rows-input');
+      const tbody = document.getElementById('results-tbody');
+      const countBadge = document.getElementById('results-count-badge');
+      if (filterInput && tbody) {
+        filterInput.addEventListener('input', () => {
+          const q = filterInput.value.trim().toLowerCase();
+          const rows = Array.from(tbody.querySelectorAll('tr'));
+          let visible = 0;
+          rows.forEach((row) => {
+            const match = !q || row.textContent.toLowerCase().includes(q);
+            row.hidden = !match;
+            if (match) visible += 1;
+          });
+          countBadge.textContent = q ? String(visible) : '20';
+        });
+      }
+
+      // Run query feedback
+      const runBtn = document.getElementById('btn-run-query');
+      const telemetry = document.getElementById('query-telemetry');
+      const statusMsg = document.getElementById('status-message');
+      if (runBtn && telemetry && statusMsg) {
+        runBtn.addEventListener('click', () => {
+          const ms = Math.floor(32 + Math.random() * 18);
+          telemetry.textContent = `20 rows · ${ms} ms`;
+          statusMsg.textContent = `Query complete (${ms} ms)`;
+        });
+      }
+
+      // Copy CSV feedback
+      const copyBtn = document.getElementById('btn-copy-csv');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', () => {
+          const label = copyBtn.querySelector('[data-design-text-token]');
+          if (label) {
+            label.textContent = 'Copied';
+            setTimeout(() => { label.textContent = 'Copy CSV'; }, 1200);
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
