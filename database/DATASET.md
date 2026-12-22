@@ -12,6 +12,11 @@ The database contains exactly **499 unique game records**. The original 110 proj
 
 The filter is a practical dataset-level screen based on community tags and title terms. It is not a guarantee that every game is suitable for every audience.
 
+
+## Classroom-safe GTA covers
+
+The four GTA records use logo-only 616?353 covers for classroom projection: GTA IV, GTA V Enhanced, GTA VI, and San Andreas. These replace scene artwork with the game wordmarks on neutral backgrounds. Source files and attribution notes are in `resources/GTA_CLASSROOM_COVERS.md`; regenerate them with `python scripts/create_gta_classroom_covers.py`.
+
 ## Local cover images
 
 All 499 games have local cover images. For 470 Steam titles, the repository includes Steam main capsules (616?353); eight Steam listings do not provide that capsule asset and retain their previous artwork. Other non-Steam artwork is also retained. `games.cover_image_path` stores a project-relative path under `resources/images/`. The application reads these files only; it does not request cover art over the network. The UI keeps a fixed 16:9 card viewport and fits artwork proportionally, so no image is cropped and card heights remain uniform.
