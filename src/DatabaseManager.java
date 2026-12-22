@@ -121,8 +121,18 @@ public final class DatabaseManager {
             }
 
             statement.executeUpdate("""
-                INSERT OR IGNORE INTO statuses(name)
-                VALUES ('Backlog'), ('Playing'), ('Completed'), ('Dropped')
+                INSERT INTO statuses(name)
+                SELECT 'Backlog' WHERE NOT EXISTS
+                    (SELECT 1 FROM statuses WHERE name = 'Backlog')
+                UNION ALL
+                SELECT 'Playing' WHERE NOT EXISTS
+                    (SELECT 1 FROM statuses WHERE name = 'Playing')
+                UNION ALL
+                SELECT 'Completed' WHERE NOT EXISTS
+                    (SELECT 1 FROM statuses WHERE name = 'Completed')
+                UNION ALL
+                SELECT 'Dropped' WHERE NOT EXISTS
+                    (SELECT 1 FROM statuses WHERE name = 'Dropped')
                 """);
         } catch (SQLException e) {
             throw new RuntimeException("Could not initialize the database.", e);
