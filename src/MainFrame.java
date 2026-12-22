@@ -16,17 +16,17 @@ import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 
 public class MainFrame extends JFrame {
-    private final GameController controller;
+    private final GameService gameService;
     private final LibraryPanel libraryPanel;
     private final GameEditorPanel editorPanel;
     private final JTextField searchField = new JTextField(24);
     private final JComboBox<String> statusFilter = new JComboBox<>(
         new String[] {"All", "Backlog", "Playing", "Completed", "Dropped"});
 
-    public MainFrame(GameController controller) {
-        this.controller = controller;
-        this.libraryPanel = new LibraryPanel(this::selectGame);
-        this.editorPanel = new GameEditorPanel(this::saveGame, this::deleteGame);
+    public MainFrame(GameService gameService) {
+        this.gameService = gameService;
+        libraryPanel = new LibraryPanel(this::selectGame);
+        editorPanel = new GameEditorPanel(this::saveGame, this::deleteGame);
 
         setTitle("Games Library");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -83,9 +83,8 @@ public class MainFrame extends JFrame {
     }
 
     private void loadGames() {
-        String search = searchField.getText();
-        String status = (String) statusFilter.getSelectedItem();
-        List<Game> games = controller.findGames(search, status);
+        List<Game> games = gameService.findGames(
+            searchField.getText(), (String) statusFilter.getSelectedItem());
         libraryPanel.setGames(games);
     }
 
@@ -97,7 +96,7 @@ public class MainFrame extends JFrame {
 
     private void saveGame(Game game) {
         try {
-            controller.save(game);
+            gameService.save(game);
             libraryPanel.selectGame(game.getId());
             editorPanel.setGame(game);
             loadGames();
@@ -116,12 +115,10 @@ public class MainFrame extends JFrame {
             JOptionPane.WARNING_MESSAGE
         );
 
-        if (choice != JOptionPane.YES_OPTION) {
-            return;
-        }
+        if (choice != JOptionPane.YES_OPTION) return;
 
         try {
-            controller.delete(gameId);
+            gameService.delete(gameId);
             editorPanel.clear();
             loadGames();
         } catch (RuntimeException e) {
@@ -131,13 +128,9 @@ public class MainFrame extends JFrame {
     }
 
     private static String rootMessage(Throwable error) {
-        Throwable current = error;
-        while (current.getCause() != null) {
-            current = current.getCause();
-        }
-
-        return current.getMessage() == null
+        while (error.getCause() != null) error = error.getCause();
+        return error.getMessage() == null
             ? "An unexpected error occurred."
-            : current.getMessage();
+            : error.getMessage();
     }
 }

@@ -7,8 +7,7 @@ public class Main {
         try {
             DatabaseManager.initialize();
 
-            GameDAO gameDAO = new GameDAO();
-            GameService gameService = new GameService(gameDAO);
+            GameService gameService = new GameService(new GameDAO());
             gameService.seedIfEmpty();
 
             if (args.length > 0 && "--init-only".equals(args[0])) {
@@ -18,10 +17,8 @@ public class Main {
             }
 
             UIManager.setLookAndFeel(new FlatDarkLaf());
-            GameController controller = new GameController(gameService);
-
             SwingUtilities.invokeLater(() ->
-                new MainFrame(controller).setVisible(true)
+                new MainFrame(gameService).setVisible(true)
             );
         } catch (Exception e) {
             e.printStackTrace();
