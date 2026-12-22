@@ -18,3 +18,7 @@
 /.idea/
 /.vscode/
 *.log
+
+# Presentation files stay local; do not commit PowerPoint decks
+*.pptx
+~$*.pptx
