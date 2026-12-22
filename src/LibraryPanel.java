@@ -204,8 +204,8 @@ public class LibraryPanel extends JPanel {
     }
 
     /**
-     * Fixed 16:9 cover viewport. The source image is never distorted:
-     * it is scaled proportionally and center-cropped only if its ratio differs.
+     * Fixed 16:9 cover viewport. Artwork is scaled proportionally to fit,
+     * preserving the complete image while keeping every card the same height.
      */
     private static class CoverView extends JPanel {
         private final String placeholder;
@@ -214,6 +214,7 @@ public class LibraryPanel extends JPanel {
         CoverView(String placeholder) {
             this.placeholder = placeholder;
             setOpaque(true);
+            setBackground(new Color(24, 24, 28));
         }
 
         void setImage(BufferedImage image) {
@@ -244,7 +245,7 @@ public class LibraryPanel extends JPanel {
                     return;
                 }
 
-                double scale = Math.max(
+                double scale = Math.min(
                     width / (double) image.getWidth(),
                     height / (double) image.getHeight()
                 );

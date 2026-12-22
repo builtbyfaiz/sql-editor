@@ -14,7 +14,7 @@ The filter is a practical dataset-level screen based on community tags and title
 
 ## Local cover images
 
-All 499 games now have a cover image cached locally. `games.cover_image_path` stores a project-relative path under `resources/images/`. The application reads these files only; it does not request cover art over the network.
+All 499 games have local cover images. For 470 Steam titles, the repository includes Steam main capsules (616?353); eight Steam listings do not provide that capsule asset and retain their previous artwork. Other non-Steam artwork is also retained. `games.cover_image_path` stores a project-relative path under `resources/images/`. The application reads these files only; it does not request cover art over the network. The UI keeps a fixed 16:9 card viewport and fits artwork proportionally, so no image is cropped and card heights remain uniform.
 
 After cloning the repository, download the ignored local image cache with:
 
@@ -22,4 +22,4 @@ After cloning the repository, download the ignored local image cache with:
 python scripts/download_covers.py
 ```
 
-The script supports concurrent downloads, retries, a test limit (`--limit 20`), and a full refresh (`--retry-failed`). The image files are intentionally excluded from Git; the script recreates the cache and fills the relative paths in SQLite.
+The script supports concurrent downloads, retries, a test limit (`--limit 20`), and a full refresh (`--retry-failed`). The original cover cache remains ignored by Git. The 470 Steam main capsules used by the project are committed under `resources/images/`; `scripts/update_steam_capsules.py` can regenerate them from Steam asset URLs.
