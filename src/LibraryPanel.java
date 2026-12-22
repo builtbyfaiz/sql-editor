@@ -23,7 +23,7 @@ import javax.swing.SwingWorker;
 import javax.swing.border.Border;
 
 public class LibraryPanel extends JPanel {
-    private final JPanel cards = new JPanel(new java.awt.GridLayout(0, 4, 14, 14));
+    private final JPanel cards = new JPanel(new java.awt.GridBagLayout());
     private final Consumer<Game> onSelect;
     private int selectedId;
 
@@ -51,9 +51,18 @@ public class LibraryPanel extends JPanel {
             cards.setLayout(new BorderLayout());
             cards.add(empty, BorderLayout.CENTER);
         } else {
-            cards.setLayout(new java.awt.GridLayout(0, 4, 14, 14));
-            for (Game game : games) {
-                cards.add(new GameCard(game, game.getId() == selectedId));
+            cards.setLayout(new java.awt.GridBagLayout());
+            for (int i = 0; i < games.size(); i++) {
+                java.awt.GridBagConstraints constraints = new java.awt.GridBagConstraints();
+                constraints.gridx = i % 4;
+                constraints.gridy = i / 4;
+                constraints.weightx = 1.0;
+                constraints.weighty = 0.0;
+                constraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+                constraints.anchor = java.awt.GridBagConstraints.NORTH;
+                constraints.insets = new java.awt.Insets(7, 7, 7, 7);
+                Game game = games.get(i);
+                cards.add(new GameCard(game, game.getId() == selectedId), constraints);
             }
         }
 
