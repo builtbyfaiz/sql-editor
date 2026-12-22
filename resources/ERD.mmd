@@ -1,0 +1,71 @@
+erDiagram
+    STATUSES ||--o{ GAMES : classifies
+
+    GAMES ||--o{ GAME_DEVELOPERS : has
+    DEVELOPERS ||--o{ GAME_DEVELOPERS : linked_to
+
+    GAMES ||--o{ GAME_PUBLISHERS : has
+    PUBLISHERS ||--o{ GAME_PUBLISHERS : linked_to
+
+    GAMES ||--o{ GAME_GENRES : has
+    GENRES ||--o{ GAME_GENRES : linked_to
+
+    GAMES ||--o{ GAME_PLATFORMS : has
+    PLATFORMS ||--o{ GAME_PLATFORMS : linked_to
+
+    STATUSES {
+        int status_id PK
+        string name UK
+    }
+
+    GAMES {
+        int game_id PK
+        string title UK
+        date release_date
+        text description
+        string cover_image_path
+        string cover_image_url
+        real rating
+        int status_id FK
+        date date_added
+    }
+
+    DEVELOPERS {
+        int developer_id PK
+        string name UK
+    }
+
+    PUBLISHERS {
+        int publisher_id PK
+        string name UK
+    }
+
+    GENRES {
+        int genre_id PK
+        string name UK
+    }
+
+    PLATFORMS {
+        int platform_id PK
+        string name UK
+    }
+
+    GAME_DEVELOPERS {
+        int game_id PK
+        int developer_id PK
+    }
+
+    GAME_PUBLISHERS {
+        int game_id PK
+        int publisher_id PK
+    }
+
+    GAME_GENRES {
+        int game_id PK
+        int genre_id PK
+    }
+
+    GAME_PLATFORMS {
+        int game_id PK
+        int platform_id PK
+    }

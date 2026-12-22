@@ -1,0 +1,20 @@
+# Local database and compiled output
+/database/
+/out/
+*.db
+*.sqlite
+*.sqlite3
+*.class
+
+# Downloaded dependencies
+/lib/jars/*.jar
+
+# Local artwork
+/resources/images/*
+!/resources/images/.gitkeep
+
+# Local planning notes and IDE files
+/Tasks.md
+/.idea/
+/.vscode/
+*.log
