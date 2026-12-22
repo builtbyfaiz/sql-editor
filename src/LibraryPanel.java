@@ -2,20 +2,19 @@ import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
-import java.awt.GridLayout;
-import java.awt.Image;
+import java.awt.Graphics;
+import java.awt.Graphics2D;
+import java.awt.RenderingHints;
+import java.awt.Insets;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.awt.image.BufferedImage;
 import java.io.File;
-import java.io.InputStream;
-import java.net.URI;
-import java.net.URLConnection;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.function.Consumer;
 import javax.imageio.ImageIO;
 import javax.swing.BorderFactory;
-import javax.swing.ImageIcon;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
@@ -24,7 +23,7 @@ import javax.swing.SwingWorker;
 import javax.swing.border.Border;
 
 public class LibraryPanel extends JPanel {
-    private final JPanel cards = new JPanel(new GridLayout(0, 4, 14, 14));
+    private final JPanel cards = new JPanel(new java.awt.GridLayout(0, 4, 14, 14));
     private final Consumer<Game> onSelect;
     private int selectedId;
 
@@ -52,8 +51,7 @@ public class LibraryPanel extends JPanel {
             cards.setLayout(new BorderLayout());
             cards.add(empty, BorderLayout.CENTER);
         } else {
-            cards.setLayout(new GridLayout(0, 4, 14, 14));
-
+            cards.setLayout(new java.awt.GridLayout(0, 4, 14, 14));
             for (Game game : games) {
                 cards.add(new GameCard(game, game.getId() == selectedId));
             }
@@ -68,27 +66,26 @@ public class LibraryPanel extends JPanel {
     }
 
     private class GameCard extends JPanel {
-        private final JLabel cover = new JLabel(initialsFor(""), SwingConstants.CENTER);
+        private final Game game;
+        private final CoverView cover;
+        private boolean coverRequested;
+        private final JPanel footer = new JPanel(new BorderLayout(0, 4));
         private final Border normalBorder = BorderFactory.createCompoundBorder(
             BorderFactory.createLineBorder(new Color(65, 65, 75), 1),
-            BorderFactory.createEmptyBorder(8, 8, 8, 8)
+            BorderFactory.createEmptyBorder(7, 7, 7, 7)
         );
 
         GameCard(Game game, boolean selected) {
-            setLayout(new BorderLayout(0, 8));
+            this.game = game;
+            setLayout(null);
             setBackground(new Color(39, 39, 46));
             setBorder(selected
                 ? BorderFactory.createLineBorder(new Color(110, 150, 245), 2)
                 : normalBorder);
-            setPreferredSize(new Dimension(175, 275));
 
-            cover.setText(initialsFor(game.getTitle()));
-            cover.setOpaque(true);
+            cover = new CoverView(initialsFor(game.getTitle()));
             cover.setBackground(new Color(52, 52, 62));
-            cover.setForeground(new Color(225, 225, 235));
-            cover.setFont(cover.getFont().deriveFont(Font.BOLD, 38f));
-            cover.setPreferredSize(new Dimension(150, 185));
-            add(cover, BorderLayout.CENTER);
+            add(cover);
 
             JLabel title = new JLabel(game.getTitle());
             title.setFont(title.getFont().deriveFont(Font.BOLD, 14f));
@@ -103,16 +100,15 @@ public class LibraryPanel extends JPanel {
             JLabel status = new JLabel(game.getStatus());
             status.setForeground(new Color(145, 180, 245));
 
-            JPanel footer = new JPanel(new BorderLayout(0, 3));
-            footer.setOpaque(false);
-            footer.add(title, BorderLayout.NORTH);
-
-            JPanel bottom = new JPanel(new BorderLayout());
+            JPanel bottom = new JPanel(new BorderLayout(0, 2));
             bottom.setOpaque(false);
             bottom.add(details, BorderLayout.NORTH);
             bottom.add(status, BorderLayout.SOUTH);
+
+            footer.setOpaque(false);
+            footer.add(title, BorderLayout.NORTH);
             footer.add(bottom, BorderLayout.CENTER);
-            add(footer, BorderLayout.SOUTH);
+            add(footer);
 
             MouseAdapter click = new MouseAdapter() {
                 @Override
@@ -135,76 +131,65 @@ public class LibraryPanel extends JPanel {
 
             addMouseListener(click);
             cover.addMouseListener(click);
+            footer.addMouseListener(click);
             title.addMouseListener(click);
             details.addMouseListener(click);
             status.addMouseListener(click);
-            loadCover(game);
+        }
+
+        @Override
+        protected void paintComponent(Graphics graphics) {
+            super.paintComponent(graphics);
+            if (!coverRequested && !getVisibleRect().isEmpty()) {
+                coverRequested = true;
+                loadCover(game);
+            }
+        }
+
+        @Override
+        public Dimension getPreferredSize() {
+            return new Dimension(230, 224);
+        }
+
+        @Override
+        public void doLayout() {
+            Insets insets = getInsets();
+            int x = insets.left + 8;
+            int y = insets.top + 8;
+            int contentWidth = Math.max(90, getWidth() - insets.left - insets.right - 16);
+            int coverHeight = (int) Math.round(contentWidth * 9.0 / 16.0);
+
+            cover.setBounds(x, y, contentWidth, coverHeight);
+            footer.setBounds(x, y + coverHeight + 8, contentWidth, 62);
         }
 
         private void loadCover(Game game) {
             String localPath = game.getCoverImagePath();
-            String imageUrl = game.getCoverImageUrl();
-
-            if (localPath != null && !localPath.isBlank()
-                    && new File(localPath).isFile()) {
-                try {
-                    Image image = ImageIO.read(new File(localPath));
-                    if (image != null) {
-                        setCover(image);
-                        return;
-                    }
-                } catch (Exception ignored) {
-                    // Try the URL fallback.
-                }
-            }
-
-            if (imageUrl == null || imageUrl.isBlank()) {
+            if (localPath == null || localPath.isBlank()) {
                 return;
             }
 
-            new SwingWorker<Image, Void>() {
-                @Override
-                protected Image doInBackground() throws Exception {
-                    URLConnection connection = URI.create(imageUrl).toURL().openConnection();
-                    connection.setRequestProperty("User-Agent", "GamesLibrary/1.0");
-                    connection.setConnectTimeout(8000);
-                    connection.setReadTimeout(10000);
+            File imageFile = new File(localPath);
+            if (!imageFile.isFile()) {
+                return;
+            }
 
-                    try (InputStream input = connection.getInputStream()) {
-                        return ImageIO.read(input);
-                    }
+            // Covers are cached locally; the UI never requests artwork over the network.
+            new SwingWorker<BufferedImage, Void>() {
+                @Override
+                protected BufferedImage doInBackground() throws Exception {
+                    return ImageIO.read(imageFile);
                 }
 
                 @Override
                 protected void done() {
                     try {
-                        setCover(get());
+                        cover.setImage(get());
                     } catch (Exception ignored) {
-                        // Keep the readable initials placeholder.
+                        // Keep the readable initials placeholder when a local image is invalid.
                     }
                 }
             }.execute();
-        }
-
-        private void setCover(Image image) {
-            if (image == null) {
-                return;
-            }
-
-            int imageWidth = image.getWidth(null);
-            int imageHeight = image.getHeight(null);
-
-            if (imageWidth <= 0 || imageHeight <= 0) {
-                return;
-            }
-
-            double scale = Math.min(150.0 / imageWidth, 185.0 / imageHeight);
-            int width = (int) (imageWidth * scale);
-            int height = (int) (imageHeight * scale);
-            Image scaled = image.getScaledInstance(width, height, Image.SCALE_SMOOTH);
-
-            cover.setText("");
-            cover.setIcon(new ImageIcon(scaled));
         }
 
         private String initialsFor(String title) {
@@ -215,6 +200,62 @@ public class LibraryPanel extends JPanel {
 
         private String firstGenre(Game game) {
             return game.getGenres().isEmpty() ? "Game" : game.getGenres().get(0);
+        }
+    }
+
+    /**
+     * Fixed 16:9 cover viewport. The source image is never distorted:
+     * it is scaled proportionally and center-cropped only if its ratio differs.
+     */
+    private static class CoverView extends JPanel {
+        private final String placeholder;
+        private BufferedImage image;
+
+        CoverView(String placeholder) {
+            this.placeholder = placeholder;
+            setOpaque(true);
+        }
+
+        void setImage(BufferedImage image) {
+            this.image = image;
+            repaint();
+        }
+
+        @Override
+        protected void paintComponent(Graphics graphics) {
+            super.paintComponent(graphics);
+            Graphics2D g = (Graphics2D) graphics.create();
+            try {
+                g.setRenderingHint(RenderingHints.KEY_INTERPOLATION,
+                                   RenderingHints.VALUE_INTERPOLATION_BICUBIC);
+                g.setRenderingHint(RenderingHints.KEY_RENDERING,
+                                   RenderingHints.VALUE_RENDER_QUALITY);
+
+                int width = getWidth();
+                int height = getHeight();
+
+                if (image == null) {
+                    g.setColor(new Color(225, 225, 235));
+                    g.setFont(getFont().deriveFont(Font.BOLD, 38f));
+                    java.awt.FontMetrics metrics = g.getFontMetrics();
+                    int textWidth = metrics.stringWidth(placeholder);
+                    g.drawString(placeholder, (width - textWidth) / 2,
+                        (height - metrics.getHeight()) / 2 + metrics.getAscent());
+                    return;
+                }
+
+                double scale = Math.max(
+                    width / (double) image.getWidth(),
+                    height / (double) image.getHeight()
+                );
+                int drawWidth = (int) Math.ceil(image.getWidth() * scale);
+                int drawHeight = (int) Math.ceil(image.getHeight() * scale);
+                int drawX = (width - drawWidth) / 2;
+                int drawY = (height - drawHeight) / 2;
+                g.drawImage(image, drawX, drawY, drawWidth, drawHeight, null);
+            } finally {
+                g.dispose();
+            }
         }
     }
 }
