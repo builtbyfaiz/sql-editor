@@ -19,9 +19,9 @@ public final class SeedData {
                 names("111dots Studio"), names("Garena"),
                 names("Battle Royale", "Shooter"), names("Android", "iOS")),
 
-            game("PUBG: BATTLEGROUNDS", "2017-12-21",
+            game("PlayerUnknown's Battlegrounds", "2017-12-21",
                 "A battle royale shooter where players compete to be the last one standing.",
-                "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/0c/1a/dc/0c1adcc0-b63f-6bdb-3cba-d74161aad06a/AppIcon-0-0-1x_U007emarketing-0-7-0-85-220.png/512x512bb.jpg",
+                "https://cdn.akamai.steamstatic.com/steam/apps/578080/header.jpg",
                 names("PUBG Studios"), names("Krafton"),
                 names("Battle Royale", "Shooter"), names("PC", "PlayStation", "Xbox")),
 

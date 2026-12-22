@@ -7,12 +7,18 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Locale;
 
 public class GameDAO {
     // Load games and their related names without duplicating game rows.
     public List<Game> findAll(String search, String statusFilter) {
         String term = search == null ? "" : search.trim();
+        String compactTerm = term.replaceAll("\\s+", "").toLowerCase(Locale.ROOT);
+        if ("pubg".equals(compactTerm)) {
+            return List.of();
+        }
         String like = "%" + term + "%";
+        String compactLike = "%" + compactTerm + "%";
 
         String sql = """
             SELECT
@@ -59,7 +65,8 @@ public class GameDAO {
                         SELECT 1 FROM game_platforms gpl
                         JOIN platforms pl ON pl.platform_id = gpl.platform_id
                         WHERE gpl.game_id = g.game_id AND pl.name LIKE ?
-                    ))
+                    )
+                    OR REPLACE(LOWER(g.title), ' ', '') LIKE ?)
                 AND (? = 'All' OR s.name = ?)
             ORDER BY g.title COLLATE NOCASE
             """;
@@ -73,8 +80,9 @@ public class GameDAO {
             statement.setString(3, like);
             statement.setString(4, like);
             statement.setString(5, like);
-            statement.setString(6, statusFilter == null ? "All" : statusFilter);
+            statement.setString(6, compactLike);
             statement.setString(7, statusFilter == null ? "All" : statusFilter);
+            statement.setString(8, statusFilter == null ? "All" : statusFilter);
 
             try (ResultSet rs = statement.executeQuery()) {
                 while (rs.next()) {

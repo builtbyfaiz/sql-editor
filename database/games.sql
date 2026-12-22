@@ -105,7 +105,6 @@ INSERT INTO "developers" VALUES(132,'MY.GAMES');
 INSERT INTO "developers" VALUES(133,'No More Room in Hell Team');
 INSERT INTO "developers" VALUES(134,'KW Studios');
 INSERT INTO "developers" VALUES(135,'Rogue Planet Games');
-INSERT INTO "developers" VALUES(138,'PUBG Corporation');
 INSERT INTO "developers" VALUES(139,'CAPCOM Co.');
 INSERT INTO "developers" VALUES(140,'Ltd.');
 INSERT INTO "developers" VALUES(141,'FromSoftware');
@@ -565,7 +564,6 @@ INSERT INTO "game_developers" VALUES(111,132);
 INSERT INTO "game_developers" VALUES(112,133);
 INSERT INTO "game_developers" VALUES(113,134);
 INSERT INTO "game_developers" VALUES(114,135);
-INSERT INTO "game_developers" VALUES(116,138);
 INSERT INTO "game_developers" VALUES(117,139);
 INSERT INTO "game_developers" VALUES(117,140);
 INSERT INTO "game_developers" VALUES(118,141);
@@ -767,7 +765,6 @@ INSERT INTO "game_developers" VALUES(257,336);
 INSERT INTO "game_developers" VALUES(258,141);
 INSERT INTO "game_developers" VALUES(258,142);
 INSERT INTO "game_developers" VALUES(259,339);
-INSERT INTO "game_developers" VALUES(260,340);
 INSERT INTO "game_developers" VALUES(261,341);
 INSERT INTO "game_developers" VALUES(262,342);
 INSERT INTO "game_developers" VALUES(263,343);
@@ -1064,6 +1061,7 @@ INSERT INTO "game_developers" VALUES(502,633);
 INSERT INTO "game_developers" VALUES(503,147);
 INSERT INTO "game_developers" VALUES(504,635);
 INSERT INTO "game_developers" VALUES(505,636);
+INSERT INTO "game_developers" VALUES(260,340);
 CREATE TABLE game_genres (
     game_id INTEGER NOT NULL,
     genre_id INTEGER NOT NULL,
@@ -1399,10 +1397,6 @@ INSERT INTO "game_genres" VALUES(113,37);
 INSERT INTO "game_genres" VALUES(114,28);
 INSERT INTO "game_genres" VALUES(114,43);
 INSERT INTO "game_genres" VALUES(114,37);
-INSERT INTO "game_genres" VALUES(116,28);
-INSERT INTO "game_genres" VALUES(116,29);
-INSERT INTO "game_genres" VALUES(116,37);
-INSERT INTO "game_genres" VALUES(116,43);
 INSERT INTO "game_genres" VALUES(117,28);
 INSERT INTO "game_genres" VALUES(118,28);
 INSERT INTO "game_genres" VALUES(119,28);
@@ -1795,7 +1789,6 @@ INSERT INTO "game_genres" VALUES(258,28);
 INSERT INTO "game_genres" VALUES(259,28);
 INSERT INTO "game_genres" VALUES(259,72);
 INSERT INTO "game_genres" VALUES(259,30);
-INSERT INTO "game_genres" VALUES(260,30);
 INSERT INTO "game_genres" VALUES(261,28);
 INSERT INTO "game_genres" VALUES(261,29);
 INSERT INTO "game_genres" VALUES(262,28);
@@ -2470,6 +2463,7 @@ INSERT INTO "game_genres" VALUES(504,29);
 INSERT INTO "game_genres" VALUES(504,30);
 INSERT INTO "game_genres" VALUES(505,28);
 INSERT INTO "game_genres" VALUES(505,29);
+INSERT INTO "game_genres" VALUES(260,30);
 CREATE TABLE game_platforms (
     game_id INTEGER NOT NULL,
     platform_id INTEGER NOT NULL,
@@ -2680,7 +2674,6 @@ INSERT INTO "game_platforms" VALUES(112,41);
 INSERT INTO "game_platforms" VALUES(112,43);
 INSERT INTO "game_platforms" VALUES(113,41);
 INSERT INTO "game_platforms" VALUES(114,41);
-INSERT INTO "game_platforms" VALUES(116,1);
 INSERT INTO "game_platforms" VALUES(117,1);
 INSERT INTO "game_platforms" VALUES(118,1);
 INSERT INTO "game_platforms" VALUES(119,1);
@@ -2824,7 +2817,6 @@ INSERT INTO "game_platforms" VALUES(256,1);
 INSERT INTO "game_platforms" VALUES(257,1);
 INSERT INTO "game_platforms" VALUES(258,1);
 INSERT INTO "game_platforms" VALUES(259,1);
-INSERT INTO "game_platforms" VALUES(260,1);
 INSERT INTO "game_platforms" VALUES(261,1);
 INSERT INTO "game_platforms" VALUES(262,1);
 INSERT INTO "game_platforms" VALUES(263,1);
@@ -3070,6 +3062,7 @@ INSERT INTO "game_platforms" VALUES(502,1);
 INSERT INTO "game_platforms" VALUES(503,1);
 INSERT INTO "game_platforms" VALUES(504,1);
 INSERT INTO "game_platforms" VALUES(505,1);
+INSERT INTO "game_platforms" VALUES(260,1);
 CREATE TABLE game_publishers (
     game_id INTEGER NOT NULL,
     publisher_id INTEGER NOT NULL,
@@ -3202,8 +3195,6 @@ INSERT INTO "game_publishers" VALUES(112,128);
 INSERT INTO "game_publishers" VALUES(113,129);
 INSERT INTO "game_publishers" VALUES(113,130);
 INSERT INTO "game_publishers" VALUES(114,131);
-INSERT INTO "game_publishers" VALUES(116,134);
-INSERT INTO "game_publishers" VALUES(116,135);
 INSERT INTO "game_publishers" VALUES(117,136);
 INSERT INTO "game_publishers" VALUES(117,137);
 INSERT INTO "game_publishers" VALUES(118,138);
@@ -3380,8 +3371,6 @@ INSERT INTO "game_publishers" VALUES(258,138);
 INSERT INTO "game_publishers" VALUES(258,135);
 INSERT INTO "game_publishers" VALUES(258,310);
 INSERT INTO "game_publishers" VALUES(259,311);
-INSERT INTO "game_publishers" VALUES(260,312);
-INSERT INTO "game_publishers" VALUES(260,313);
 INSERT INTO "game_publishers" VALUES(261,25);
 INSERT INTO "game_publishers" VALUES(262,220);
 INSERT INTO "game_publishers" VALUES(263,202);
@@ -3666,6 +3655,8 @@ INSERT INTO "game_publishers" VALUES(503,145);
 INSERT INTO "game_publishers" VALUES(504,202);
 INSERT INTO "game_publishers" VALUES(504,596);
 INSERT INTO "game_publishers" VALUES(505,348);
+INSERT INTO "game_publishers" VALUES(260,312);
+INSERT INTO "game_publishers" VALUES(260,313);
 CREATE TABLE games (
     game_id INTEGER PRIMARY KEY AUTOINCREMENT,
     title TEXT NOT NULL UNIQUE,
@@ -3682,7 +3673,7 @@ CREATE TABLE games (
 );
 INSERT INTO "games" VALUES(1,'Minecraft','2011-11-18','Build, explore and survive in a procedurally generated sandbox world.','resources/images/0001-Minecraft-bbe12989.jpg','https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/d6/db/8d/d6db8ddf-4c14-6966-97c8-8bca2e3fcb18/AppIcon-0-0-1x_U007emarketing-0-10-0-85-220.png/512x512bb.jpg',NULL,1,'2026-12-22');
 INSERT INTO "games" VALUES(2,'Garena Free Fire','2017-12-04','A mobile-focused battle royale game.','resources/images/0002-Garena-Free-Fire-b2855668.jpg','https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/f8/ab/78/f8ab78d0-9fe1-b199-1eb1-876345add998/AppIcon-1795753726-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg',NULL,1,'2026-12-22');
-INSERT INTO "games" VALUES(3,'PlayerUnknown''s Battlegrounds','2017-12-21','A battle royale shooter where players compete to be the last one standing.','resources/images/0003-PlayerUnknown-s-Battlegrounds-4aaceb3a.jpg','https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/0c/1a/dc/0c1adcc0-b63f-6bdb-3cba-d74161aad06a/AppIcon-0-0-1x_U007emarketing-0-7-0-85-220.png/512x512bb.jpg',NULL,1,'2026-12-22');
+INSERT INTO "games" VALUES(3,'PlayerUnknown''s Battlegrounds','2017-12-21','A battle royale shooter where players compete to be the last one standing.','resources/images/0003-PlayerUnknown-s-Battlegrounds-a5cd082c.jpg','https://cdn.akamai.steamstatic.com/steam/apps/578080/header.jpg',NULL,1,'2026-12-22');
 INSERT INTO "games" VALUES(4,'Grand Theft Auto VI','2026-11-19','An open-world action-adventure game set in the state of Leonida.','resources/images/0004-Grand-Theft-Auto-VI-bbb62963.jpg','https://www.gtavice.net/content/images/grand-theft-auto-vi-official-cover-art-hi-res.jpg',NULL,1,'2026-12-22');
 INSERT INTO "games" VALUES(5,'Clash of Clans','2012-08-02','Build a village, train troops and battle other players.','resources/images/0005-Clash-of-Clans-4d4b737c.jpg','https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/95/97/15/9597153e-4bc3-bee2-c2cc-aff456c387e0/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg',NULL,1,'2026-12-22');
 INSERT INTO "games" VALUES(6,'Candy Crush Saga','2012-04-12','A match-three puzzle game.','resources/images/0006-Candy-Crush-Saga-ff72725b.jpg','https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/76/52/76/7652761b-c6e0-26f6-fde5-6e1b05f54929/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg',NULL,1,'2026-12-22');
@@ -3790,7 +3781,6 @@ INSERT INTO "games" VALUES(111,'War Robots','2018-04-04','War Robots is an onlin
 INSERT INTO "games" VALUES(112,'No More Room in Hell','2013-10-31','The chances of you surviving this all out war of society and the undead are slim to none. Already, there are millions of the walking dead shambling about, searching for food to eat. There''s no known cure. One bite can possibly end it all for you. However, you aren''t alone in this nightmare.','resources/images/0112-No-More-Room-in-Hell-cae12965.jpg','https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/224260/header.jpg?t=1696263772',8.9,1,'2026-12-22');
 INSERT INTO "games" VALUES(113,'RaceRoom Racing Experience','2013-02-12','A free-to-play racing simulator. Start with 14 free cars and 6 free tracks, race ranked online against drivers of your level and test-drive every paid car before you buy it. DTM, touring cars, GT3 and historic legends, with physics developed with KW Automotive.','resources/images/0113-RaceRoom-Racing-Experience-89999c75.jpg','https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/211500/012ec96f1060dc6dc2cfa123ad073ba41c3bd6fa/header.jpg?t=1797083287',7.6,1,'2026-12-22');
 INSERT INTO "games" VALUES(114,'PlanetSide 2','2012-11-20','PlanetSide 2 is an all-out planetary war, where thousands of players battle as one across enormous continents. Utilize infantry, ground and air vehicles, and teamwork to destroy your enemies in this revolutionary first-person shooter on a massive scale.','resources/images/0114-PlanetSide-2-fa39c7ab.jpg','https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/218230/86a0f9e8396733762ba9aff37169498e603c38b5/header.jpg?t=1765498236',8.0,1,'2026-12-22');
-INSERT INTO "games" VALUES(116,'PUBG: BATTLEGROUNDS','2017-12-21',NULL,'resources/images/0116-PUBG-BATTLEGROUNDS-a5cd082c.jpg','https://cdn.akamai.steamstatic.com/steam/apps/578080/header.jpg',5.0,1,'2026-12-22');
 INSERT INTO "games" VALUES(117,'Monster Hunter: World','2018-08-08',NULL,'resources/images/0117-Monster-Hunter-World-a046a8a5.jpg','https://cdn.akamai.steamstatic.com/steam/apps/582010/header.jpg',8.0,1,'2026-12-22');
 INSERT INTO "games" VALUES(118,'DARK SOULS™ III','2016-04-11',NULL,'resources/images/0118-DARK-SOULS-III-1889041b.jpg','https://cdn.akamai.steamstatic.com/steam/apps/374320/header.jpg',8.0,1,'2026-12-22');
 INSERT INTO "games" VALUES(119,'Paladins®','2018-05-08',NULL,'resources/images/0119-Paladins-8c22b1f3.jpg','https://cdn.akamai.steamstatic.com/steam/apps/444090/header.jpg',8.0,1,'2026-12-22');
@@ -3934,7 +3924,7 @@ INSERT INTO "games" VALUES(256,'Noita','2020-10-15',NULL,'resources/images/0256-
 INSERT INTO "games" VALUES(257,'Cookie Clicker','2021-09-01',NULL,'resources/images/0257-Cookie-Clicker-123f2e4b.jpg','https://cdn.akamai.steamstatic.com/steam/apps/1454400/header.jpg',9.0,1,'2026-12-22');
 INSERT INTO "games" VALUES(258,'ARMORED CORE™ VI FIRES OF RUBICON™','2023-08-24',NULL,'resources/images/0258-ARMORED-CORE-VI-FIRES-OF-RUBICON-41c2f7d3.jpg','https://cdn.akamai.steamstatic.com/steam/apps/1888160/header.jpg',8.0,1,'2026-12-22');
 INSERT INTO "games" VALUES(259,'Ravenfield','2017-05-18',NULL,'resources/images/0259-Ravenfield-b11f03cc.jpg','https://cdn.akamai.steamstatic.com/steam/apps/636480/header.jpg',9.0,1,'2026-12-22');
-INSERT INTO "games" VALUES(260,'A Dance of Fire and Ice','2019-01-24',NULL,'resources/images/0260-A-Dance-of-Fire-and-Ice-e0a160f7.jpg','https://cdn.akamai.steamstatic.com/steam/apps/977950/header.jpg',8.0,1,'2026-12-22');
+INSERT INTO "games" VALUES(260,'A Dance of Fire and Ice','2019-01-24','','resources/images/0260-A-Dance-of-Fire-and-Ice-e0a160f7.jpg','https://cdn.akamai.steamstatic.com/steam/apps/977950/header.jpg',8.0,2,'2026-12-22');
 INSERT INTO "games" VALUES(261,'Assassin''s Creed® Unity','2014-11-12',NULL,'resources/images/0261-Assassin-s-Creed-Unity-3ba0a0ee.jpg','https://cdn.akamai.steamstatic.com/steam/apps/289650/header.jpg',6.0,1,'2026-12-22');
 INSERT INTO "games" VALUES(262,'Saints Row: The Third','2011-11-14',NULL,'resources/images/0262-Saints-Row-The-Third-e4c5e1ee.jpg','https://cdn.akamai.steamstatic.com/steam/apps/55230/header.jpg',9.0,1,'2026-12-22');
 INSERT INTO "games" VALUES(263,'Katana ZERO','2019-04-18',NULL,'resources/images/0263-Katana-ZERO-0f4b1924.jpg','https://cdn.akamai.steamstatic.com/steam/apps/460950/header.jpg',9.0,1,'2026-12-22');
@@ -4531,10 +4521,10 @@ INSERT INTO "statuses" VALUES(2,'Playing');
 INSERT INTO "statuses" VALUES(3,'Completed');
 INSERT INTO "statuses" VALUES(4,'Dropped');
 DELETE FROM "sqlite_sequence";
-INSERT INTO "sqlite_sequence" VALUES('statuses',79);
+INSERT INTO "sqlite_sequence" VALUES('statuses',88);
 INSERT INTO "sqlite_sequence" VALUES('games',505);
-INSERT INTO "sqlite_sequence" VALUES('developers',636);
-INSERT INTO "sqlite_sequence" VALUES('publishers',597);
-INSERT INTO "sqlite_sequence" VALUES('genres',1407);
-INSERT INTO "sqlite_sequence" VALUES('platforms',602);
+INSERT INTO "sqlite_sequence" VALUES('developers',637);
+INSERT INTO "sqlite_sequence" VALUES('publishers',599);
+INSERT INTO "sqlite_sequence" VALUES('genres',1408);
+INSERT INTO "sqlite_sequence" VALUES('platforms',603);
 COMMIT;
